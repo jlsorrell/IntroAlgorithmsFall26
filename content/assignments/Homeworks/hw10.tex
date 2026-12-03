@@ -1,0 +1,172 @@
+\documentclass[11pt]{article}
+
+\usepackage{epsfig}
+\usepackage{amsfonts}
+\usepackage{amssymb}
+\usepackage{amstext}
+\usepackage{amsmath}
+\usepackage{xspace}
+\usepackage{theorem}
+\usepackage{hyperref}
+\usepackage{fullpage}
+%\usepackage[]{algorithm2e}
+\usepackage{xfrac}
+\usepackage{mathtools}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+\usepackage{listings}
+
+\DeclarePairedDelimiter\ceil{\lceil}{\rceil}
+\DeclarePairedDelimiter\floor{\lfloor}{\rfloor}
+
+\usepackage{enumitem}                     
+
+\usepackage{tikz}
+\usepackage{tikz-qtree}
+\usetikzlibrary{shapes}
+
+\tikzstyle{code} = [black!90, draw=black!30, fill=black!5, very thick,
+    rectangle, dashed, inner xsep=10pt, inner ysep=7pt]
+
+\newenvironment{codebox}{
+    \hspace{.05\textwidth}
+        \begin{tikzpicture}
+            \node[code] \bgroup
+                \begin{minipage}{.65\textwidth}
+                    \begin{alltt}}
+                    {\end{alltt}
+                \end{minipage}
+            \egroup;
+        \end{tikzpicture}
+}
+
+\newif\ifrubric
+\rubrictrue
+ 
+ 
+ 
+ \usepackage{titlesec}
+
+\titleformat*{\section}{\bfseries}
+\titleformat*{\subsection}{\bfseries}
+\titleformat*{\subsubsection}{\bfseries}
+\titleformat*{\paragraph}{\bfseries}
+\titleformat*{\subparagraph}{\bfseries}
+
+
+\newenvironment{proof}{{\bf Proof:  }}{\hfill\rule{2mm}{2mm}}
+\newenvironment{proofof}[1]{{\bf Proof of #1:  }}{\hfill\rule{2mm}{2mm}}
+\newenvironment{proofofnobox}[1]{{\bf#1:  }}{}
+\newenvironment{example}{{\bf Example:  }}{\hfill\rule{2mm}{2mm}}
+
+\newtheorem{fact}{Fact}
+\newtheorem{lemma}[fact]{Lemma}
+\newtheorem{theorem}[fact]{Theorem}
+\newtheorem{definition}[fact]{Definition}
+\newtheorem{corollary}[fact]{Corollary}
+\newtheorem{proposition}[fact]{Proposition}
+\newtheorem{claim}[fact]{Claim}
+\newtheorem{exercise}[fact]{Exercise}
+
+% math notation
+\newcommand{\R}{\ensuremath{\mathbb R}}
+\newcommand{\Z}{\ensuremath{\mathbb Z}}
+\newcommand{\N}{\ensuremath{\mathbb N}}
+\newcommand{\F}{\ensuremath{\mathcal F}}
+\newcommand{\SymGrp}{\ensuremath{\mathfrak S}}
+
+\newcommand{\size}[1]{\ensuremath{\left|#1\right|}}
+%\newcommand{\ceil}[1]{\ensuremath{\left\lceil#1\right\rceil}}
+%\newcommand{\floor}[1]{\ensuremath{\left\lfloor#1\right\rfloor}}
+\newcommand{\poly}{\operatorname{poly}}
+\newcommand{\polylog}{\operatorname{polylog}}
+
+% anupam's abbreviations
+\newcommand{\e}{\epsilon}
+\newcommand{\half}{\ensuremath{\frac{1}{2}}}
+\newcommand{\junk}[1]{}
+\newcommand{\sse}{\subseteq}
+\newcommand{\union}{\cup}
+\newcommand{\meet}{\wedge}
+
+\newcommand{\prob}[1]{\ensuremath{\text{{\bf Pr}$\left[#1\right]$}}}
+\newcommand{\expct}[1]{\ensuremath{\text{{\bf E}$\left[#1\right]$}}}
+\newcommand{\Event}{{\mathcal E}}
+\newcommand{\E}{\ensuremath{\text{E}}}
+
+\newcommand{\mnote}[1]{\normalmarginpar \marginpar{\tiny #1}}
+\newcommand{\opt}[0]{{\text{OPT}}}
+
+\setenumerate[0]{label=(\alph*)}
+
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Document begins here %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+
+
+\begin{document}
+
+\noindent {\large {\bf 601.433/633 Introduction to Algorithms} \hfill {{\bf Fall 2026}}}\\ 
+{{\bf Homework \#10}} \hfill {{\bf Due:} December 10, 2026, 11:59pm} \\
+\rule[0.1in]{\textwidth}{0.4pt}
+
+Remember: this is an oral presentation homework!  You are required to work in groups of three, and may collaborate only with other students in your group.  We encourage you to write up solutions, but your grade will be based entirely on your presentation.  At your presentation, the grader will randomly assign each student to present a problem.  You should be able to create a group and sign up for a slot using Canvas.  The deadline for signing up for a presentation slot is 5pm Wed Dec 9.
+
+You may use the internet or LLMs to look up formulas, definitions, concepts, etc., but may not simply look up the answers online or ask an LLM.  
+
+\noindent \rule[0.1in]{\textwidth}{0.4pt}
+
+\section{Lecture Planning}
+
+You have been asked to organize a freshman-level seminar that will meet once a week during the next semester.  The first $\ell$ weeks of the seminar are devoted to guest lectures: there are $n$ options for guest speakers overall, and on week $i$ (for $i \in \{1,2,\dots, \ell\}$) a subset $L_i$ of the speakers are available to give a lecture.  
+
+In the weeks after the lectures have finished the students are required to complete individual projects.  There are $p$ projects that each student has to do, and each project requires background material from certain lectures.  In particular, for each project $j$ (for $j \in \{1,2,\dots, p\}$) there is a subset $P_j$ of relevant guest speakers, and in order for students to complete project $j$ there must have been \emph{at least one} speaker from $P_j$ among the $\ell$ guest speakers scheduled.  
+
+So we have the following problem: given these sets, is there a way to select exactly one speaker for each of the $\ell$ weeks such that the speaker chosen for each week is available in that week, and for every project $j$ at least one of the relevant speakers gave a talk?  We call this the \textsc{Lecture Planning} Problem.
+
+To make this clear, let's see an example.  Suppose that $\ell = 2$, $p=3$, and there are $n=4$ speakers that we denote $A, B, C, D$.  The availability of the speakers is given by the sets $L_1 = \{A,B,C\}$ and $L_2 = \{A, D\}$.  The relevant speakers for each project are given by the sets $P_1 = \{B,C\}$, $P_2 = \{A,B,D\}$, and $P_3 = \{C,D\}$.  Then the answer to this instance is yes, since we can choose speaker $B$ in the first week and speaker $D$ in the second week; this way, for each of the three projects, students will have seen at least one of the relevant speakers.
+
+\begin{enumerate}
+\item Prove that \textsc{Lecture Planning} is in NP.
+
+\item Prove that \textsc{Lecture Planning} is NP-hard by reducing from \textsc{3-SAT}.  
+
+\end{enumerate}
+
+\section{Integer Linear Programming}
+Consider the following problem, which we will call \textsc{Integer Linear Programming} (ILP):
+\begin{itemize}
+\item An instance consists of $n$ variables $x_1, x_2, \dots, x_n$, and $m$ linear inequalities over the variables.  
+\item An input is a YES instance if there is a way of assigning each variable a value in $\{0,1\}$ so that all $m$ linear constraints are satisfied, and is a NO instance otherwise.
+\end{itemize}
+
+\begin{enumerate}
+
+\item Prove that \textsc{Integer Linear Programming} is in NP. 
+
+\item Prove that \textsc{Integer Linear Programming} is NP-hard by reducing from \textsc{Clique}. 
+\end{enumerate}
+
+
+
+
+\section{Cycle Covering}
+
+A \emph{cycle cover} of an undirected graph $G = (V, E)$ is a subset $S \subseteq V$ such that every cycle in $G$ contains at least one vertex of $S$.  Consider the following decision problem \textsc{Cycle Cover}.  An instance is a pair $(G = (V, E), k)$, where $G$ is a graph and $k$ is a positive integer.  $(G, k)$ is a YES instance if there is a cycle cover of $G$ of size at most $k$, and is a NO instance otherwise.
+
+\begin{enumerate}
+\item Prove that \textsc{Cycle Cover} is in NP.
+
+\item Prove that \textsc{Cycle Cover} is NP-hard by reducing from \textsc{Vertex Cover}.  
+
+Hint: Given an instance $(G = (V, E), k)$ of \textsc{Vertex Cover}, create a new graph which has a vertex for every vertex of $G$ \emph{and} a vertex for every edge of $G$.
+
+
+
+\end{enumerate}
+
+\end{document}
+

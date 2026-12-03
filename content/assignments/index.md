@@ -22,6 +22,7 @@ Please use [Gradescope](https://www.gradescope.com) to submit your homeworks and
 - Homework 8: [PDF](Homeworks/hw8.pdf), [LaTeX](Homeworks/hw8.tex).
 [Solutions](https://jhu.instructure.com/courses/132259/files?preview=19945646).
 - Homework 9: [PDF](Homeworks/hw9.pdf), [LaTeX](Homeworks/hw9.tex).
+- Homework 10: [PDF](Homeworks/hw10.pdf), [LaTeX](Homeworks/hw10.tex).
 
 
 Practice Exams:
